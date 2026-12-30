@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src data:; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Upload EPUB</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1 data-zh="分享 EPUB">Share an EPUB</h1>
+
+    <form class="card" id="login" hidden>
+      <label for="key" data-zh="上传密钥">Upload key</label>
+      <input type="password" id="key" autocomplete="current-password" required>
+      <p class="error" id="login-error" role="alert"></p>
+      <button class="primary" data-zh="继续">Continue</button>
+      <p class="muted" data-zh="密钥会保存在此浏览器中，请勿在公用电脑上使用。">The key is remembered in this browser. Do not use a shared computer.</p>
+    </form>
+
+    <div id="app" hidden>
+      <div class="card drop" id="drop">
+        <p class="big" data-zh="将 EPUB 文件拖到这里">Drag an EPUB file here</p>
+        <p class="muted" data-zh="或">or</p>
+        <button class="primary" id="pick" data-zh="上传 EPUB">Upload EPUB</button>
+        <input type="file" id="input" accept=".epub,application/epub+zip" hidden>
+        <p class="muted" data-zh="文件须小于 25 MiB（约 26.2 MB），24 小时后自动删除。">Must be under 25 MiB (about 26.2 MB). Deleted after 24 hours.</p>
+      </div>
+
+      <div class="card result" id="result" hidden>
+        <p class="name" id="result-name"></p>
+        <p id="result-status" role="status"></p>
+        <progress id="progress" max="1" hidden></progress>
+        <div id="result-link" hidden>
+          <input type="text" id="link" readonly aria-label="Link">
+          <button class="primary" id="copy" data-zh="复制链接">Copy link</button>
+        </div>
+      </div>
+
+      <h2 data-zh="有效文件">Active files</h2>
+      <p class="muted" id="list-message"></p>
+      <ul id="list"></ul>
+      <button class="plain" id="forget" data-zh="在此浏览器中清除密钥">Forget key on this browser</button>
+    </div>
+  </main>
+  <script type="module" src="upload.js"></script>
+</body>
+</html>

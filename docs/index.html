@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src data:; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex, nofollow">
+  <title>EPUB</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1 data-zh="下载 EPUB">EPUB download</h1>
+    <div class="card">
+      <p id="message" role="status" data-zh="正在读取……">Loading…</p>
+      <div id="file" hidden>
+        <p class="name" id="name"></p>
+        <p class="muted" id="details"></p>
+        <p id="wechat" hidden data-zh="微信内可能无法下载。请点右上角菜单，选择“在浏览器中打开”。">Downloads may not work inside WeChat. Open the menu at the top right and choose “Open in browser”.</p>
+        <button class="primary" id="download" data-zh="下载">Download</button>
+        <progress id="progress" max="1" value="0" hidden></progress>
+        <p id="status" role="status"></p>
+        <p class="muted" data-zh="文件经端到端加密，在您的浏览器中解密。">End-to-end encrypted. The file is decrypted in your browser.</p>
+      </div>
+    </div>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

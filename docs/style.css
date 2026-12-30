@@ -1,0 +1,47 @@
+:root {
+  color-scheme: light dark;
+  --bg: #f6f7f5; --card: #fff; --text: #1d2521; --muted: #5c6862;
+  --line: #d5dbd7; --accent: #1f6b4f; --on-accent: #fff; --error: #b3261e;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #141816; --card: #1d2320; --text: #e8ece9; --muted: #9eaaa3;
+    --line: #37403b; --accent: #7cc9a7; --on-accent: #10231a; --error: #ffb4ab;
+  }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0; padding: 48px 16px; background: var(--bg); color: var(--text);
+  font: 16px/1.5 system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+main { max-width: 600px; margin: 0 auto; }
+h1 { font-size: 24px; margin: 0 0 24px; }
+h2 { font-size: 18px; margin: 40px 0 8px; }
+p { margin: 8px 0; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 24px; }
+.muted { color: var(--muted); font-size: 14px; }
+.error { color: var(--error); }
+.name { font-weight: 600; overflow-wrap: anywhere; }
+button {
+  font: inherit; min-height: 44px; padding: 8px 18px; border-radius: 8px; cursor: pointer;
+  border: 1px solid var(--line); background: transparent; color: var(--text);
+}
+button.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; }
+button.plain { border: 0; padding: 8px 0; color: var(--muted); text-decoration: underline; }
+button:disabled { opacity: .55; cursor: default; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+input[type="password"], input[type="text"] {
+  font: inherit; width: 100%; min-height: 44px; padding: 8px 12px; margin: 8px 0;
+  border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--text);
+}
+progress { width: 100%; height: 8px; margin: 12px 0 4px; accent-color: var(--accent); }
+.drop { border: 2px dashed var(--line); text-align: center; padding: 48px 16px; }
+.drop.over { border-color: var(--accent); }
+.drop .big { font-size: 18px; font-weight: 600; }
+.result { margin-top: 16px; }
+.row { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; }
+ul { list-style: none; margin: 0; padding: 0; }
+li { padding: 12px 0; border-top: 1px solid var(--line); }
+li .info { flex: 1 1 220px; min-width: 0; }
+.actions { display: flex; gap: 8px; }
